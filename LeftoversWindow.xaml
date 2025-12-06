@@ -1,0 +1,86 @@
+<Window x:Class="OpenSweep.LeftoversWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Found Leftovers"
+        Height="500" Width="700"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResize"
+        WindowStartupLocation="CenterOwner">
+    <Border Background="{StaticResource BackgroundDark}" CornerRadius="8" BorderBrush="{StaticResource AccentBlue}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="40"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Border Grid.Row="0" Background="{StaticResource SidebarDark}" 
+                    CornerRadius="8,8,0,0" 
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                <Grid>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="15,0">
+                        <TextBlock Text="&#xE894;" FontFamily="Segoe MDL2 Assets" 
+                                   FontSize="16" Foreground="{StaticResource DangerRed}" 
+                                   VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Text="Leftover Scanner Results" FontSize="13" FontWeight="SemiBold" 
+                                   Foreground="{StaticResource TextPrimary}" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    
+                    <Button Content="✕" Width="40" Height="30" Click="CloseButton_Click"
+                            HorizontalAlignment="Right" Margin="0,0,10,0"
+                            Background="Transparent" BorderThickness="0" 
+                            Foreground="{StaticResource TextSecondary}" FontSize="14"/>
+                </Grid>
+            </Border>
+
+            <!-- Warning Message -->
+            <Border Grid.Row="1" Background="#331E1E" BorderBrush="{StaticResource DangerRed}" 
+                    BorderThickness="0,0,0,1" Padding="15,10">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="18"
+                               Foreground="{StaticResource DangerRed}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock FontSize="12" Foreground="{StaticResource TextPrimary}" TextWrapping="Wrap">
+                        <Run Text="Found"/>
+                        <Run x:Name="TxtLeftoverCount" Text="0" FontWeight="Bold"/>
+                        <Run Text="leftover items. Review carefully before deletion. This action is permanent!"/>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <!-- Results DataGrid -->
+            <Border Grid.Row="2" Margin="15">
+                <DataGrid x:Name="LeftoversGrid" Style="{StaticResource ModernGrid}">
+                    <DataGrid.Columns>
+                        <DataGridCheckBoxColumn Header="Delete" Width="60" Binding="{Binding IsSelected}"/>
+                        <DataGridTextColumn Header="Type" Width="100" Binding="{Binding Type}"/>
+                        <DataGridTextColumn Header="Location" Width="*" Binding="{Binding Path}"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <!-- Action Buttons -->
+            <Border Grid.Row="3" Background="{StaticResource SidebarDark}" 
+                    CornerRadius="0,0,8,8" Padding="15,12">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Select All" Width="100" Style="{StaticResource PrimaryButton}" 
+                            Click="SelectAll_Click" Margin="0,0,10,0"
+                            Background="#2A2A2A"/>
+                    <Button Content="Deselect All" Width="100" Style="{StaticResource PrimaryButton}" 
+                            Click="DeselectAll_Click" Margin="0,0,10,0"
+                            Background="#2A2A2A"/>
+                    <Button Content="Delete Selected" Width="130" Style="{StaticResource PrimaryButton}" 
+                            Click="DeleteSelected_Click" Margin="0,0,10,0"
+                            Background="{StaticResource DangerRed}"/>
+                    <Button Content="Cancel" Width="100" Style="{StaticResource PrimaryButton}" 
+                            Click="Cancel_Click"
+                            Background="#2A2A2A"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>
